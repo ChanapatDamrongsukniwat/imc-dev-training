@@ -1,0 +1,31 @@
+# db  = PostgreSQL สำหรับรันในเครื่องตัวเอง:  npm run db:up
+# web = แอปในกล่อง:  HOST_PORT=8007 docker compose -p s07 up -d --build web
+#       (อ่าน DATABASE_URL จาก .env)
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: imc
+      POSTGRES_PASSWORD: imc
+      POSTGRES_DB: imc_training
+    ports:
+      # 5433 กันชนกับ PostgreSQL ตัวอื่นที่อาจมีในเครื่อง
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U imc -d imc_training"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: .
+    env_file: .env
+    ports:
+      - "${HOST_PORT:-8080}:3000"
+    restart: unless-stopped
+
+volumes:
+  db-data:
