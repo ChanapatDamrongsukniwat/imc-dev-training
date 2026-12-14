@@ -8,6 +8,6 @@ git pull origin main
 npm install
 npm run db:migrate
 npm run build
-pm2 restart "imc-dev-training-${STUDENT}"
+pm2 restart "imc-${STUDENT}"
 
-echo "✓ deploy เสร็จ — ดู log: pm2 logs imc-dev-training-${STUDENT} --lines 50 --nostream"
+echo "✓ deploy เสร็จ — ดู log: pm2 logs imc-${STUDENT} --lines 50 --nostream"

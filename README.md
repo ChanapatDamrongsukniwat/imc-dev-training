@@ -48,10 +48,10 @@ pm2 start ecosystem.config.cjs && pm2 save
 ## Deploy ด้วย Docker
 
 ```bash
-docker build -t imc-dev-training-s07 .
-docker run -d --name imc-s07 -p 8007:3000 --env-file .env imc-dev-training-s07
+docker build -t imc-dev-training-<ชื่อ> .
+docker run -d --name imc-<ชื่อ> -p <พอร์ต-docker>:3000 --env-file .env imc-dev-training-<ชื่อ>
 # หรือ
-HOST_PORT=8007 docker compose -p s07 up -d --build web
+HOST_PORT=<พอร์ต-docker> docker compose -p <ชื่อ> up -d --build web
 ```
 > migration ยังรันจากนอกกล่องด้วย `npm run db:migrate` ก่อน run
 
@@ -61,5 +61,5 @@ HOST_PORT=8007 docker compose -p s07 up -d --build web
 |---|---|
 | `DATABASE_URL` | ที่อยู่ PostgreSQL |
 | `APP_NAME` | ชื่อบนหัวเว็บ |
-| `STUDENT` | ใช้ตั้งชื่อแอปใน PM2 (`imc-dev-training-<STUDENT>`) |
+| `STUDENT` | ใช้ตั้งชื่อแอปใน PM2 (`imc-<STUDENT>`) |
 | `PORT` | พอร์ตตอน `next start` / PM2 |

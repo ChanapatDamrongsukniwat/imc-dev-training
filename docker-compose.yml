@@ -1,5 +1,5 @@
 # db  = PostgreSQL สำหรับรันในเครื่องตัวเอง:  npm run db:up
-# web = แอปในกล่อง:  HOST_PORT=8007 docker compose -p s07 up -d --build web
+# web = แอปในกล่อง:  HOST_PORT=<พอร์ต> docker compose -p <ชื่อ> up -d --build web
 #       (อ่าน DATABASE_URL จาก .env)
 services:
   db:

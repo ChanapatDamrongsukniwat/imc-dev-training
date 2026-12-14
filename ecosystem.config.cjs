@@ -11,7 +11,7 @@ const student = process.env.STUDENT || "demo";
 module.exports = {
   apps: [
     {
-      name: `imc-dev-training-${student}`,
+      name: `imc-${student}`,
       cwd: __dirname,
       // เรียก Next ด้วย node ตรงๆ ใช้ได้ทั้ง Windows / Linux
       script: "node_modules/next/dist/bin/next",
