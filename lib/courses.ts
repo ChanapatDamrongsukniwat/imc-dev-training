@@ -62,10 +62,10 @@ function toCourse(row: CourseRow): Course {
   };
 }
 
-// คอร์สทั้งหมด เรียงตามวันที่เริ่ม
+// คอร์สทั้งหมด: ใกล้ถึงวันเริ่มขึ้นก่อน ที่เริ่มไปแล้วอยู่ท้าย
 export async function listCourses(): Promise<Course[]> {
   const { rows } = await db().query<CourseRow>(
-    `${SELECT_COURSES} GROUP BY c.id ORDER BY c.start_date DESC`
+    `${SELECT_COURSES} GROUP BY c.id ORDER BY (c.start_date < now()), c.start_date`
   );
   return rows.map(toCourse);
 }
