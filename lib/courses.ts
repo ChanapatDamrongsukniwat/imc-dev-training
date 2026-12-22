@@ -39,7 +39,7 @@ const SELECT_COURSES = `
 
 function toCourse(row: CourseRow): Course {
   const registered = Number(row.registered);
-  const seatsLeft = Math.max(row.capacity - registered - 1, 0);
+  const seatsLeft = Math.max(row.capacity - registered, 0);
 
   let status: CourseStatus = "open";
   const started = row.start_date.getTime() < Date.now();
