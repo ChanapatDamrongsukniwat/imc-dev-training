@@ -20,7 +20,6 @@ export default async function AdminPage() {
               <th className="px-4 py-3">วันที่สมัคร</th>
               <th className="px-4 py-3">ชื่อ</th>
               <th className="px-4 py-3">อีเมล</th>
-              <th className="px-4 py-3">โทร</th>
               <th className="px-4 py-3">หน่วยงาน</th>
               <th className="px-4 py-3">หลักสูตร</th>
             </tr>
@@ -31,7 +30,6 @@ export default async function AdminPage() {
                 <td className="whitespace-nowrap px-4 py-3">{thaiDate(r.createdAt)}</td>
                 <td className="px-4 py-3">{r.fullName}</td>
                 <td className="px-4 py-3">{r.email}</td>
-                <td className="whitespace-nowrap px-4 py-3">{r.phone ?? "-"}</td>
                 <td className="px-4 py-3">{r.organization ?? "-"}</td>
                 <td className="px-4 py-3">{r.courseTitle}</td>
               </tr>

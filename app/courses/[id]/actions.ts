@@ -12,14 +12,13 @@ export async function register(_prev: RegisterState, form: FormData): Promise<Re
   const fullName = String(form.get("fullName") ?? "").trim();
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const organization = String(form.get("organization") ?? "").trim() || null;
-  const phone = String(form.get("phone") ?? "").trim() || null;
 
   if (!fullName || !email.includes("@")) {
     return { ok: false, message: "กรอกชื่อและอีเมลให้ถูกต้อง" };
   }
 
   try {
-    await createRegistration({ courseId, fullName, email, organization, phone });
+    await createRegistration({ courseId, fullName, email, organization });
   } catch (err) {
     // 23505 = ข้อมูลซ้ำ (อีเมลนี้สมัครคอร์สนี้ไปแล้ว)
     if ((err as { code?: string }).code === "23505") {
