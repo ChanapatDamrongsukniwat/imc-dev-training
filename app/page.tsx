@@ -12,7 +12,7 @@ export default async function HomePage() {
       <h1 className="text-2xl font-semibold text-navy">หลักสูตรที่เปิดอบรม</h1>
       <p className="mt-1 text-slate-600">เลือกหลักสูตรแล้วกดเข้าไปลงทะเบียน</p>
 
-      <div className="mt-6 grid grid-cols-3 gap-6">
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {courses.map((c) => (
           <CourseCard key={c.id} course={c} />
         ))}
