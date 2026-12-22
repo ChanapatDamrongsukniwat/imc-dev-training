@@ -25,10 +25,6 @@ export default function RegisterForm({ courseId, slug }: { courseId: number; slu
         <input name="email" type="email" required className={input} />
       </label>
       <label className="block text-sm">
-        เบอร์โทร (ไม่บังคับ)
-        <input name="phone" type="tel" inputMode="tel" className={input} />
-      </label>
-      <label className="block text-sm">
         หน่วยงาน (ไม่บังคับ)
         <input name="organization" className={input} />
       </label>
