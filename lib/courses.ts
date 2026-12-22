@@ -39,7 +39,7 @@ const SELECT_COURSES = `
 
 function toCourse(row: CourseRow): Course {
   const registered = Number(row.registered);
-  const seatsLeft = Math.max(row.capacity - registered - 1, 0);
+  const seatsLeft = Math.max(row.capacity - registered, 0);
 
   let status: CourseStatus = "open";
   const started = row.start_date.getTime() < Date.now();
@@ -62,10 +62,10 @@ function toCourse(row: CourseRow): Course {
   };
 }
 
-// คอร์สทั้งหมด เรียงตามวันที่เริ่ม
+// คอร์สทั้งหมด: ใกล้ถึงวันเริ่มขึ้นก่อน ที่เริ่มไปแล้วอยู่ท้าย
 export async function listCourses(): Promise<Course[]> {
   const { rows } = await db().query<CourseRow>(
-    `${SELECT_COURSES} GROUP BY c.id ORDER BY c.start_date DESC`
+    `${SELECT_COURSES} GROUP BY c.id ORDER BY (c.start_date < now()), c.start_date`
   );
   return rows.map(toCourse);
 }
