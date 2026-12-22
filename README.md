@@ -1,5 +1,7 @@
 # IMC Training — ระบบลงทะเบียนอบรม
 
+> 📘 **คู่มือ lab ของคลาส Dev Training:** [docs/lab/](docs/lab/README.md) — เริ่มที่ [Lab 0](docs/lab/lab0-setup.md)
+
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · PostgreSQL (`pg`)
 
 - `/` รายการหลักสูตร · `/courses/<slug>` รายละเอียด + ฟอร์มลงทะเบียน · `/admin` ผู้สมัครล่าสุด
