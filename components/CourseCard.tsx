@@ -20,9 +20,12 @@ export default function CourseCard({ course }: { course: Course }) {
         <li className="flex items-center gap-2">
           <MapPin className="size-4" /> {course.location}
         </li>
-        <li className="flex items-center gap-2">
-          <Users className="size-4" /> เหลือ {course.seatsLeft} ที่นั่ง
-        </li>
+        {/* ปิดรับแล้วไม่ต้องบอกที่นั่งเหลือ เดี๋ยวเข้าใจผิดว่ายังสมัครได้ */}
+        {course.status !== "closed" && (
+          <li className="flex items-center gap-2">
+            <Users className="size-4" /> เหลือ {course.seatsLeft} ที่นั่ง
+          </li>
+        )}
       </ul>
     </Link>
   );

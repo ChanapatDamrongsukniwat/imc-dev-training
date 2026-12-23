@@ -31,7 +31,8 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
           <li className="flex items-center gap-2"><MapPin className="size-4" /> {course.location}</li>
           <li className="flex items-center gap-2"><User className="size-4" /> วิทยากร: {course.instructor}</li>
           <li className="flex items-center gap-2">
-            <Users className="size-4" /> รับ {course.capacity} คน · สมัครแล้ว {course.registered} · เหลือ {course.seatsLeft} ที่นั่ง
+            <Users className="size-4" /> รับ {course.capacity} คน · สมัครแล้ว {course.registered}
+            {course.status !== "closed" && ` · เหลือ ${course.seatsLeft} ที่นั่ง`}
           </li>
         </ul>
       </section>
